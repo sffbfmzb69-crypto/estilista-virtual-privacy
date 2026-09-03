@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Endurecimiento básico vía <meta>: GitHub Pages no permite configurar
+     cabeceras HTTP reales, así que esto es lo máximo alcanzable sin servidor
+     propio. No sustituye a X-Frame-Options/frame-ancestors (esa directiva
+     de CSP se ignora si se declara por <meta>, solo funciona como cabecera
+     HTTP real) — página estática sin formularios ni JS de terceros, así
+     que el riesgo residual (clickjacking) es mínimo. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Política de privacidad — Estilista Virtual</title>
 <style>
   body {
